@@ -3,10 +3,10 @@ import Note from "./components/Note";
 import noteServices from "./services/notes";
 import Notification from "./components/Notification";
 import Footer from "./components/Footer";
+import NewNote from "./components/NewNote";
 
 function App() {
   const [notes, setNotes] = useState([]);
-  const [newNote, setNewNote] = useState("");
   const [showAll, setShowAll] = useState(true);
   const [errorMessage, setErrorMessage] =
     useState(null);
@@ -47,10 +47,9 @@ function App() {
       });
   };
 
-  const addNote = (event) => {
-    event.preventDefault();
+  const addNote = (noteContent) => {
     const noteObject = {
-      content: newNote,
+      content: noteContent,
       important: Math.random() < 0.5,
     };
 
@@ -58,7 +57,6 @@ function App() {
       .create(noteObject)
       .then((returnedNote) => {
         setNotes(notes.concat(returnedNote));
-        setNewNote("");
       });
   };
 
@@ -91,6 +89,7 @@ function App() {
           />
         ))}
       </ul>
+      <NewNote addNote={addNote} />
       <Footer />
     </div>
   );
